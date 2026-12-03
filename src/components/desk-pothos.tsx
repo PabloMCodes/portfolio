@@ -21,7 +21,7 @@ export function DeskPothos() {
       clearInterval(timer);
       if (reduced.matches) { setFrame(0); return; }
       if (!disposed && ready && visible && !document.hidden) {
-        timer = setInterval(() => setFrame((current) => (current + 1) % FRAME_COUNT), 4500);
+        timer = setInterval(() => setFrame((current) => (current + 1) % FRAME_COUNT), 3500);
       }
     }
     const observer = new IntersectionObserver(([entry]) => {

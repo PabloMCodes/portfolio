@@ -8,7 +8,7 @@ repeats the original last frame). Eight cells are aligned by pot center and pack
 into the lossless 560×106 runtime atlas `public/images/supplied-pixel/pothos-growth.webp`.
 Both source sheets are unchanged; the extension's flat #262626 preview background
 is transparent in the runtime atlas. The pot stays fixed while the vine advances
-every 4,500ms, looping after frame eight.
+every 3,500ms, looping after frame eight.
 
 Each cell has a wider, taller canvas to preserve the left leaves and longer vine.
 Original crops are 350×530 at `(potCenter - 190, 185)` for pot centers
