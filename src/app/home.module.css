@@ -164,6 +164,48 @@
   display: none;
 }
 
+/* Reuse the original pixels in three complementary layers for short gestures. */
+.pixelIdleArtwork,
+.pixelIdleArtwork > span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pixelIdleArtwork { visibility: hidden; }
+.pixelIdleArtwork img { object-fit: contain; image-rendering: pixelated; }
+.pixelIdleHead { clip-path: inset(0 0 69% 0); transform-origin: 44% 31%; }
+.pixelIdleBody { clip-path: polygon(0 31%, 63% 31%, 63% 54%, 0 54%); transform-origin: 44% 54%; }
+.pixelIdleDesk { clip-path: polygon(0 54%, 63% 54%, 63% 31%, 100% 31%, 100% 100%, 0 100%); }
+
+.pixelScene[data-idle-activity][data-phase="idle"] .pixelIdleArtwork { visibility: visible; }
+.pixelScene[data-idle-activity][data-phase="idle"] .pixelFrame { opacity: 0; animation: none; }
+.pixelScene[data-idle-activity] .typingSpark { visibility: hidden; }
+
+/* Static gradients add light without a render loop or animated blur. */
+.pixelAmbientLight,
+.pixelScreenLight {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity 550ms ease;
+}
+
+.pixelAmbientLight {
+  inset: 5% -8% -3%;
+  background: radial-gradient(ellipse at 58% 58%, rgb(239 168 90 / 20%), transparent 62%);
+  opacity: 0.18;
+}
+
+.pixelScreenLight {
+  inset: 12% 5% 34% 25%;
+  background: radial-gradient(ellipse at 62% 70%, rgb(169 205 244 / 22%), transparent 66%);
+  opacity: 0.08;
+}
+
+:global(:root[data-theme="dark"]) .pixelAmbientLight { opacity: 1; }
+:global(:root[data-theme="dark"]) .pixelScreenLight { opacity: 1; }
+.pixelScene:not([data-phase="idle"]) .pixelScreenLight { opacity: 0; }
+
 .pixelCallout {
   position: absolute;
   top: 0.4rem;
@@ -976,6 +1018,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pixelAmbientLight,
+  .pixelScreenLight {
+    transition: none;
+  }
+
   .pixelSprite,
   .pixelTyping,
   .typingSpark,
