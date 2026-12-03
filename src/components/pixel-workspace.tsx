@@ -16,6 +16,29 @@ const cups = {
   sip: { left: "44%", top: "22%", rotate: -16 },
 };
 
+// The head is sampled directly from the original sprite, never the generated atlas.
+const headPoses: Record<number, { x: string; y: string; rotate: number }> = {
+  2: { x: "0%", y: "-1%", rotate: -4 },
+  3: { x: "0%", y: "-1%", rotate: -4 },
+  4: { x: "-3%", y: "-1%", rotate: -2 },
+  5: { x: "-6%", y: "-3%", rotate: -6 },
+  6: { x: "-1%", y: "0%", rotate: 1 },
+  7: { x: "1%", y: "1%", rotate: 4 },
+  8: { x: "-3%", y: "2%", rotate: 3 },
+  9: { x: "-1%", y: "0%", rotate: 2 },
+  10: { x: "1%", y: "1%", rotate: 4 },
+  11: { x: "5%", y: "1%", rotate: -3 },
+};
+const neutralHead = { x: "0%", y: "0%", rotate: 0 };
+// Foreground hands cross the head mask during these poses; keep only their silhouettes.
+const handClips: Record<number, string> = {
+  5: "polygon(22% 44%, 31% 32.6%, 31.9% 29.8%, 34.4% 29.8%, 37.1% 32.3%, 36.4% 36.8%, 34.1% 39.8%, 27% 48%, 23.9% 48.5%, 22% 44%, 49.1% 27.9%, 50.7% 23.4%, 54.9% 24.9%, 57.1% 29.6%, 60.3% 39.6%, 58.3% 43%, 55.4% 42.3%, 53.3% 35.3%, 50% 33.1%, 49.1% 27.9%, 22% 44%)",
+  6: "polygon(49.6% 19.9%, 53.1% 20.1%, 56.9% 24.9%, 58.7% 41%, 56.2% 43.8%, 52.7% 41.8%, 51.8% 31.3%, 49.1% 27.1%)",
+  7: "polygon(51.1% 14.7%, 54.3% 15.9%, 57.2% 22.1%, 59.8% 37.6%, 58.2% 41%, 54.7% 39.1%, 52.5% 25.1%, 50.2% 21.6%)",
+  9: "polygon(29.3% 41.3%, 36.1% 35.6%, 37.5% 32.6%, 40.8% 31.6%, 43.1% 34.6%, 42% 39.1%, 39.1% 42%, 32.6% 47.8%, 29.5% 46.3%)",
+  10: "polygon(28.6% 38.3%, 34.4% 29.9%, 36.4% 26.4%, 39.7% 24.1%, 41.8% 25.6%, 43.5% 29.1%, 42.4% 33.6%, 39.1% 35.1%, 33.5% 44.3%, 30.3% 43.8%)",
+};
+
 export function PixelWorkspace() {
   const router = useRouter();
   const reduced = useReducedMotion();
@@ -71,9 +94,12 @@ export function PixelWorkspace() {
     }, { threshold: 0.15 });
     const theme = new MutationObserver(syncTheme);
     // Decode before starting so no animation can expose an unloaded frame.
-    const image = new window.Image();
-    image.src = atlas;
-    image.decode().then(() => { if (!disposed) intersection.observe(element); }).catch(() => {});
+    const images = [atlas, "/images/pablo-pixel-laptop.png"].map((src) => {
+      const image = new window.Image();
+      image.src = src;
+      return image.decode();
+    });
+    Promise.all(images).then(() => { if (!disposed) intersection.observe(element); }).catch(() => {});
     syncMotion();
     syncTheme();
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -103,12 +129,19 @@ export function PixelWorkspace() {
       <span className={styles.ambient} aria-hidden="true" />
       <span className={`${styles.sprite} ${styles.furniture}`} aria-hidden="true" />
       <span className={`${styles.sprite} ${styles.lamp}`} aria-hidden="true" />
+      <motion.span className={styles.originalHead} aria-hidden="true" initial={false}
+        animate={headPoses[frame.pose] ?? neutralHead} transition={{ duration: reduced ? 0 : 0.3, ease: "easeInOut" }} />
       <span className={styles.actor} aria-hidden="true">
         <AnimatePresence initial={false}>
           <motion.span key={frame.pose} className={styles.sprite} style={{ backgroundPosition: position(frame.pose) }}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.14 }} />
         </AnimatePresence>
       </span>
+      <AnimatePresence initial={false}>
+        {handClips[frame.pose] && <motion.span key={frame.pose} className={styles.sprite} aria-hidden="true"
+          style={{ backgroundPosition: position(frame.pose), clipPath: handClips[frame.pose] }}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.14 }} />}
+      </AnimatePresence>
       <motion.span className={`${styles.sprite} ${styles.hands}`} aria-hidden="true" style={{ backgroundPosition: position(1) }}
         animate={{ opacity: !reduced && active && frame.activity === "typing" ? [0, 1, 0] : 0 }}
         transition={{ duration: reduced ? 0 : 0.85, repeat: !reduced && active && frame.activity === "typing" ? Infinity : 0, ease: "linear" }} />

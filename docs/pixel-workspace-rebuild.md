@@ -1,5 +1,21 @@
 # Pixel workspace rebuild
 
+## Original face correction
+
+The generated atlas face was rejected. The rendered head now comes directly from
+the unchanged `public/images/pablo-pixel-laptop.png`, cropped in CSS at
+`(54, 7)–(97, 55)` including collar overlap. The atlas's head region is masked out
+in every pose. Separate hand silhouettes remain in front of the original head
+during stretching, scratching and sipping. Small head transforms reuse the same
+original pixels; do not regenerate or replace this face in future asset updates.
+
+This correction preserves the workspace, controller, matcha, lamp and navigation.
+Its checkpoint is `backup/pixel-workspace-before-face-correction-20261203`
+at commit `6df652090397a842c1622ea9319ece89e2d68567`. The earlier backup below
+still restores the entire pre-rebuild scene. No image files changed for the face
+correction. The production build and desktop/mobile browser interaction checks
+were rerun, and the idle, scratch, stretch and sip compositions visually inspected.
+
 ## Backup and restoration
 
 The checkpoint **before this rebuild** is tag
