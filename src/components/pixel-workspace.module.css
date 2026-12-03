@@ -1,0 +1,38 @@
+.workspace { position: relative; width: min(100%, 30rem); padding-top: 0.75rem; }
+.scene { position: relative; display: block; width: 88%; aspect-ratio: 184 / 134; isolation: isolate; }
+.sprite { position: absolute; inset: 0; background: url('/images/pixel-workspace/poses.webp') 0 0 / 400% 400% no-repeat; image-rendering: pixelated; pointer-events: none; }
+/* The table, legs and lamp never change frames. Only the upper character moves. */
+.furniture { clip-path: inset(59% 0 0); }
+.lamp { clip-path: polygon(73% 0, 100% 0, 100% 59%, 78% 59%, 78% 35%, 73% 35%); }
+.actor { position: absolute; inset: 0; clip-path: polygon(0 0, 73% 0, 73% 35%, 78% 35%, 78% 46%, 100% 46%, 100% 59%, 0 59%); pointer-events: none; }
+.hands { clip-path: inset(46% 42% 42% 36%); }
+.matcha { position: absolute; width: 7.06%; aspect-ratio: 13 / 12; background: url('/images/pixel-workspace/matcha.png') center / contain no-repeat; image-rendering: pixelated; pointer-events: none; }
+.ambient, .lampLight, .screenLight { position: absolute; pointer-events: none; opacity: 0; transition: opacity 450ms ease; }
+.ambient { inset: 7% -3% 0; background: radial-gradient(ellipse closest-side, rgb(239 168 90 / 14%), transparent); z-index: -1; }
+.lampLight { inset: 21% 7% 35% 43%; background: radial-gradient(ellipse closest-side, rgb(255 202 122 / 22%), transparent); }
+.screenLight { inset: 22% 23% 38% 29%; background: radial-gradient(ellipse closest-side, rgb(177 210 244 / 13%), transparent); }
+.workspace[data-lamp="on"] .lampLight, .workspace[data-lamp="on"] .ambient { opacity: 1; }
+:global(:root[data-theme="dark"]) .screenLight { opacity: 1; }
+.workspace[data-activity="turn"] .screenLight, .workspace[data-activity="zoom"] .screenLight { opacity: 0; }
+.callout { position: absolute; right: 0; top: 2%; color: var(--accent); font: 600 0.8125rem/1.4 var(--font-mono), monospace; padding: 0.5rem; min-height: 44px; transform: rotate(-4deg); }
+.callout svg { position: absolute; width: 2.5rem; height: 2.2rem; right: 95%; top: 80%; }
+.scene:focus-visible, .callout:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.zoom { display: none; position: fixed; z-index: 120; overflow: hidden; place-items: center; border: 2px solid #efa85a; border-radius: 2px; background: #101a2b; color: #f1e8d8; pointer-events: none; }
+.screenContent { width: 100%; min-width: 280px; padding: clamp(2rem, 8vw, 8rem); display: grid; gap: 1.25rem; }
+.screenContent > span { font: 0.75rem var(--font-mono), monospace; letter-spacing: 0.08em; color: #efa85a; }
+.screenContent strong { font-size: clamp(3rem, 10vw, 8rem); line-height: 1; letter-spacing: -0.06em; font-weight: 500; }
+.screenContent i { width: 75%; height: 3px; background: #536176; }
+.screenContent i:nth-last-child(2) { width: 50%; }
+.screenContent i:last-child { width: 60%; }
+
+/* About-only composition; the original component and shared CSS remain intact. */
+.layout.layout { column-gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(0, 40rem) minmax(16rem, 20rem); row-gap: 1rem; }
+@media (max-width: 900px) { .layout.layout { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 1.5rem; } }
+@media (max-width: 600px) {
+  .layout.layout { grid-template-columns: 1fr; }
+  .workspace { width: min(100%, 25rem); }
+  .scene { width: 86%; }
+  .callout { font-size: 0.75rem; right: -0.25rem; top: -0.25rem; }
+  .callout svg { width: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ambient, .lampLight, .screenLight { transition: none; } }
