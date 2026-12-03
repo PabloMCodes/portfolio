@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import styles from "./supplied-pixel-idle.module.css";
 
 const frames = [
@@ -11,7 +11,7 @@ const frames = [
 const source = (frame: string) => `/images/supplied-pixel/${frame}.webp`;
 
 /** Plays the supplied whole-scene frames. Unmounting hands priority to navigation. */
-export function SuppliedPixelIdle() {
+export function SuppliedPixelIdle({ lampState }: { lampState: RefObject<boolean> }) {
   const root = useRef<HTMLSpanElement>(null);
   const [frame, setFrame] = useState("typing-off-0");
 
@@ -34,6 +34,7 @@ export function SuppliedPixelIdle() {
       if (disposed || !ready) return;
       if (preference.matches) {
         lamp = desired;
+        lampState.current = lamp;
         step = -1;
         setFrame(`typing-${lamp ? "on" : "off"}-0`);
         return;
@@ -41,11 +42,13 @@ export function SuppliedPixelIdle() {
       if (!visible || document.hidden) return;
       if (step < 0 && lamp !== desired) { direction = desired; step = 0; }
       if (step >= 0) {
+        lampState.current = step === 4 ? direction : !direction;
         setFrame(`lamp-${direction ? "on" : "off"}-${step}`);
         step += 1;
         if (step === 5) { lamp = direction; step = -1; }
         timer = setTimeout(play, 180);
       } else {
+        lampState.current = lamp;
         setFrame(`typing-${lamp ? "on" : "off"}-${typing}`);
         typing = 1 - typing;
         timer = setTimeout(play, 450);
@@ -83,7 +86,7 @@ export function SuppliedPixelIdle() {
       preference.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", play);
     };
-  }, []);
+  }, [lampState]);
 
   return <span ref={root} className={styles.idle} data-frame={frame} aria-hidden="true">
     {frames.map((name) => <motion.span key={name} className={styles.frame}

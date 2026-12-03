@@ -8,11 +8,11 @@ import { SuppliedPixelIdle } from "./supplied-pixel-idle";
 import styles from "@/app/home.module.css";
 
 const turnFrames = [
-  { phase: "reaching", src: "reaching", at: 0 },
-  { phase: "edge", src: "edge", at: 130 },
-  { phase: "turning", src: "turning", at: 260 },
-  { phase: "almost", src: "almost", at: 390 },
-  { phase: "presenting", src: "presenting", at: 520 },
+  { phase: "reaching", index: 0, at: 0 },
+  { phase: "edge", index: 1, at: 130 },
+  { phase: "turning", index: 2, at: 260 },
+  { phase: "almost", index: 3, at: 390 },
+  { phase: "presenting", index: 4, at: 520 },
 ] as const;
 type Phase = "idle" | (typeof turnFrames)[number]["phase"];
 
@@ -23,6 +23,8 @@ export function PixelPablo() {
   const screenRef = useRef<HTMLDivElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const navigating = useRef(false);
+  const lampState = useRef(false);
+  const [turnLight, setTurnLight] = useState(false);
 
   useEffect(() => {
     const pending = timers.current;
@@ -36,6 +38,8 @@ export function PixelPablo() {
     event.preventDefault();
     if (navigating.current) return;
     navigating.current = true;
+    // Preserve the lamp actually visible, including clicks during a toggle.
+    setTurnLight(lampState.current);
     setPhase("reaching");
 
     turnFrames.slice(1).forEach(({ phase: nextPhase, at }) => {
@@ -51,10 +55,10 @@ export function PixelPablo() {
 
       const rect = sprite.getBoundingClientRect();
       screen.style.display = "block";
-      screen.style.left = `${rect.left + rect.width * 0.50}px`;
-      screen.style.top = `${rect.top + rect.height * 0.29}px`;
-      screen.style.width = `${rect.width * 0.31}px`;
-      screen.style.height = `${rect.height * 0.24}px`;
+      screen.style.left = `${rect.left + rect.width * 0.40}px`;
+      screen.style.top = `${rect.top + rect.height * 0.33}px`;
+      screen.style.width = `${rect.width * 0.30}px`;
+      screen.style.height = `${rect.height * 0.19}px`;
 
       animate(screen, {
         left: "0px",
@@ -68,8 +72,8 @@ export function PixelPablo() {
 
   return <div className={styles.pixelScene} data-phase={phase}>
     <a ref={spriteRef} className={styles.pixelSprite} href="/projects" onClick={goToProjects} aria-label="Watch Pablo turn his laptop around to show his projects">
-      {phase === "idle" && <SuppliedPixelIdle />}
-      {turnFrames.map((frame) => <Image key={frame.phase} className={styles.pixelFrame} data-active={phase === frame.phase} src={`/images/pablo-pixel-${frame.src}.png`} alt="" fill sizes="160px" loading="eager" unoptimized />)}
+      {phase === "idle" && <SuppliedPixelIdle lampState={lampState} />}
+      {[false, true].flatMap((light) => turnFrames.map((frame) => <Image key={`${light}-${frame.phase}`} className={styles.pixelFrame} data-active={phase === frame.phase && turnLight === light} src={`/images/supplied-pixel/turn-${light ? "on" : "off"}-${frame.index}.webp`} alt="" fill sizes="240px" loading="eager" unoptimized />))}
     </a>
     <a className={styles.pixelCallout} href="/projects" onClick={goToProjects}>
       <svg aria-hidden="true" viewBox="0 0 54 45" fill="none">

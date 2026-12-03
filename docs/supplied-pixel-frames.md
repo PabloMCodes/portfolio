@@ -16,9 +16,17 @@ sheets; original source files retain their original dimensions.
 Rapid theme changes finish the current lamp sequence before playing the next.
 Offscreen/hidden scenes stop scheduling frames. Reduced motion displays the static
 typing pose matching the theme. Clicking unmounts the idle player and cancels its
-timer, then runs the **original** laptop-turn and zoom sequence, as requested.
-The old/new artwork therefore changes at the start of the click transition until
-matching laptop-turn frames are supplied.
+timer, then runs the supplied five-frame laptop-turn sequence and zoom.
+`ChatGPT Image Dec 3, 2026, 04_58_33 PM.png` supplies the lamp-on sequence;
+`ChatGPT Image Dec 3, 2026, 04_58_59 PM.png` supplies the lamp-off sequence.
+Both are extracted left-to-right and normalized in the same way as the idle frames.
+The lamp state actually visible at click time selects the sequence, even mid-toggle,
+and remains fixed through the turn. The zoom origin matches the new front-facing
+laptop screen. Source sheets and all original artwork are untouched.
+
+The pre-turn-update checkpoint is `backup/before-supplied-laptop-turn-20261203`.
+To restore just the temporary original turn, restore both `pixel-pablo.tsx` and
+`supplied-pixel-idle.tsx` from that tag, build, commit and push.
 
 Backup: `backup/before-user-supplied-frames-20261203`. Restore the original live
 scene by saving any later edits, then running:
