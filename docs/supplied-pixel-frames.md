@@ -1,5 +1,17 @@
 # User-supplied scene frames
 
+## Story wave
+
+`StoryWave` displays the four outfits from `Retro Pixel Wave Sprite Sheet.png`
+beside “Learning to show up.” Frames play in reading order every 1,800ms while
+visible; hidden tabs and offscreen content pause, and reduced motion holds frame
+one. The sprite sits left of the copy on desktop and above it on narrow screens.
+The original sheet is preserved. The runtime atlas `supplied-pixel/story-wave.webp`
+contains four 170×310 cells, cropped from the 2×2 source with 340×620 bounds at
+cell-relative x offsets 140, 105, 140, 110 and y offset 0. Nearest-neighbor sampling
+preserves the pixel art; alpha values ≤16 are cleared to remove stray transparent
+background noise. `backup/before-story-wave-20261203` preserves the previous section.
+
 ## Desk pothos
 
 `DeskPothos` places `pothos_growth_no_shadow.png` on the left desk corner and appends

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { StoryChapter, StoryTimeline } from "./story-timeline";
+import { StoryWave } from "./story-wave";
 import styles from "./personal-story.module.css";
 
 export function PersonalStory() {
@@ -19,6 +20,7 @@ export function PersonalStory() {
         </div>
       </StoryChapter>
       <StoryChapter id="story-work">
+        <StoryWave />
         <div className={styles.copy}>
           <p className={styles.eyebrow}>02 / Showing up</p>
           <h3 id="story-work">Learning to show up</h3>
