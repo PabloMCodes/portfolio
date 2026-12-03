@@ -1,0 +1,10 @@
+.plant {
+  position: absolute;
+  left: -1%;
+  top: 44%;
+  width: 18%;
+  aspect-ratio: 58 / 84;
+  background: url('/images/supplied-pixel/pothos-growth.webp') 0 0 / 500% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}

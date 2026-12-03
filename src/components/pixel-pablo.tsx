@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { animate } from "motion/mini";
 import { SuppliedPixelIdle } from "./supplied-pixel-idle";
+import { DeskPothos } from "./desk-pothos";
 import styles from "@/app/home.module.css";
 
 const turnFrames = [
@@ -74,6 +75,7 @@ export function PixelPablo() {
     <a ref={spriteRef} className={styles.pixelSprite} href="/projects" onClick={goToProjects} aria-label="Watch Pablo turn his laptop around to show his projects">
       {phase === "idle" && <SuppliedPixelIdle lampState={lampState} />}
       {[false, true].flatMap((light) => turnFrames.map((frame) => <Image key={`${light}-${frame.phase}`} className={styles.pixelFrame} data-active={phase === frame.phase && turnLight === light} src={`/images/supplied-pixel/turn-${light ? "on" : "off"}-${frame.index}.webp`} alt="" fill sizes="240px" loading="eager" unoptimized />))}
+      <DeskPothos />
     </a>
     <a className={styles.pixelCallout} href="/projects" onClick={goToProjects}>
       <svg aria-hidden="true" viewBox="0 0 54 45" fill="none">

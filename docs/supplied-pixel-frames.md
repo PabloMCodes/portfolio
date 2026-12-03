@@ -1,5 +1,17 @@
 # User-supplied scene frames
 
+## Desk pothos
+
+`DeskPothos` places `pothos_growth_no_shadow.png` on the left desk corner. Its five
+cells are aligned by pot center and packed into the lossless 290×84 runtime atlas
+`public/images/supplied-pixel/pothos-growth.webp`. The original sheet is unchanged.
+The pot stays fixed while the vine advances every 4,500ms, looping after frame five.
+Growth stops offscreen or in a hidden tab; reduced motion displays the first frame.
+The plant remains present during lamp toggles and laptop turns, and does not block
+clicks. `backup/before-desk-pothos-20261203` preserves the scene before this addition.
+
+## Character frames
+
 The live `PixelPablo` component now uses `SuppliedPixelIdle` while idle. This plays
 the two frames from `Two-Frame Pixel Typing Animation.png` when the lamp is on and
 `Unlit Lamp Typing Animation Sprites.png` when it is off. Theme changes play all
