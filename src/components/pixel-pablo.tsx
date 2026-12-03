@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { animate } from "motion/mini";
+import { SuppliedPixelIdle } from "./supplied-pixel-idle";
 import styles from "@/app/home.module.css";
 
 const turnFrames = [
@@ -67,10 +68,8 @@ export function PixelPablo() {
 
   return <div className={styles.pixelScene} data-phase={phase}>
     <a ref={spriteRef} className={styles.pixelSprite} href="/projects" onClick={goToProjects} aria-label="Watch Pablo turn his laptop around to show his projects">
-      <Image className={styles.pixelFrame} data-active={phase === "idle"} src="/images/pablo-pixel-laptop.png" alt="" fill sizes="160px" loading="eager" unoptimized />
-      <Image className={`${styles.pixelFrame} ${styles.pixelTyping}`} src="/images/pablo-pixel-typing.png" alt="" fill sizes="160px" loading="eager" unoptimized />
+      {phase === "idle" && <SuppliedPixelIdle />}
       {turnFrames.map((frame) => <Image key={frame.phase} className={styles.pixelFrame} data-active={phase === frame.phase} src={`/images/pablo-pixel-${frame.src}.png`} alt="" fill sizes="160px" loading="eager" unoptimized />)}
-      <span className={styles.typingSpark} aria-hidden="true" />
     </a>
     <a className={styles.pixelCallout} href="/projects" onClick={goToProjects}>
       <svg aria-hidden="true" viewBox="0 0 54 45" fill="none">

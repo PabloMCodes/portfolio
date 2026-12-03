@@ -1,0 +1,2 @@
+.idle, .frame { position: absolute; inset: 0; pointer-events: none; }
+.frame { background: center / contain no-repeat; image-rendering: pixelated; }
