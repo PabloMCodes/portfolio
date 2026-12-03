@@ -1,21 +1,20 @@
 import Image from "next/image";
 import { PersonalStory } from "@/components/personal-story";
-import { PixelWorkspace } from "@/components/pixel-workspace";
-import workspace from "@/components/pixel-workspace.module.css";
+import { PixelPablo } from "@/components/pixel-pablo";
 import { SiteShell } from "@/components/site-shell";
 import styles from "../home.module.css";
 
 export default function AboutPage() {
   return <SiteShell currentPath="/about"><section className={styles.hero} aria-labelledby="intro-title">
     <div className={styles.heroLabel}><span className={styles.label}>About me</span><span className={styles.label}>Computer science · UCF</span></div>
-    <div className={`${styles.heroLayout} ${workspace.layout}`}>
+    <div className={styles.heroLayout}>
       <div className={styles.heroLead}><div className={styles.heroTitleRow}>
         <h1 id="intro-title" className={styles.heroTitle}>Hi, I’m Pablo<span>.</span></h1>
       </div><div className={styles.heroBottom}>
         <p className={styles.introCopy}>Computer Science student at UCF and a software engineer interested in building intelligent, complex systems. From production software at Credit Karma and engineering tools at NASA to autonomous robots, I like connecting the pieces and making them work reliably.</p>
       </div></div>
       <div className={styles.heroActions}>
-        <PixelWorkspace />
+        <PixelPablo />
         <a href="/images/Pablo_Mendoza_Resume.pdf" className={styles.quietLink} target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a>
       </div>
       <figure className={styles.portrait}>
