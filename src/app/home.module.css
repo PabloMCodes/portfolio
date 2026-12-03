@@ -87,6 +87,8 @@
 
 /* An editorial portrait puts a person beside the engineering introduction. */
 .hero {
+  position: relative;
+  left: clamp(0.5rem, 2vw, 2rem);
   padding-top: clamp(1.5rem, 3vw, 3rem);
   padding-bottom: var(--section-space);
 }
