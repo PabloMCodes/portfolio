@@ -2,13 +2,28 @@
 
 ## Desk pothos
 
-`DeskPothos` places `pothos_growth_no_shadow.png` on the left desk corner. Its five
-cells are aligned by pot center and packed into the lossless 290×84 runtime atlas
-`public/images/supplied-pixel/pothos-growth.webp`. The original sheet is unchanged.
-The pot stays fixed while the vine advances every 4,500ms, looping after frame five.
+`DeskPothos` places `pothos_growth_no_shadow.png` on the left desk corner and appends
+the three new growth stages from `pothos_extension_preview (1).png` (its first cell
+repeats the original last frame). Eight cells are aligned by pot center and packed
+into the lossless 560×106 runtime atlas `public/images/supplied-pixel/pothos-growth.webp`.
+Both source sheets are unchanged; the extension's flat #262626 preview background
+is transparent in the runtime atlas. The pot stays fixed while the vine advances
+every 4,500ms, looping after frame eight.
+
+Each cell has a wider, taller canvas to preserve the left leaves and longer vine.
+Original crops are 350×530 at `(potCenter - 190, 185)` for pot centers
+250, 675, 1092, 1514, 1933. Extension crops are 350×530 at `(6 + 435 * frame, 20)`
+for frames 1–3. All are reduced to 70×106 with nearest-neighbor sampling. CSS
+compensates for the additional nine pixels of left padding so the pot's displayed
+size and desk position remain unchanged as the scene scales.
+
 Growth stops offscreen or in a hidden tab; reduced motion displays the first frame.
 The plant remains present during lamp toggles and laptop turns, and does not block
 clicks. `backup/before-desk-pothos-20261203` preserves the scene before this addition.
+The five-frame version is saved at `backup/before-pothos-extension-20261203`.
+To restore it, restore `desk-pothos.tsx`, `desk-pothos.module.css`, this document,
+and `public/images/supplied-pixel/pothos-growth.webp` from that tag, then build,
+commit, and push.
 
 ## Character frames
 

@@ -1,10 +1,11 @@
 .plant {
   position: absolute;
-  left: -1%;
+  /* Extra canvas on the left preserves every leaf without moving or resizing the pot. */
+  left: calc(-1% - 18% * 9 / 58);
   top: 44%;
-  width: 18%;
-  aspect-ratio: 58 / 84;
-  background: url('/images/supplied-pixel/pothos-growth.webp') 0 0 / 500% 100% no-repeat;
+  width: calc(18% * 70 / 58);
+  aspect-ratio: 70 / 106;
+  background: url('/images/supplied-pixel/pothos-growth.webp') 0 0 no-repeat;
   image-rendering: pixelated;
   pointer-events: none;
 }

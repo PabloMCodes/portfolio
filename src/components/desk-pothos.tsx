@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./desk-pothos.module.css";
 
+const FRAME_COUNT = 8;
+
 export function DeskPothos() {
   const root = useRef<HTMLSpanElement>(null);
   const [frame, setFrame] = useState(0);
@@ -19,7 +21,7 @@ export function DeskPothos() {
       clearInterval(timer);
       if (reduced.matches) { setFrame(0); return; }
       if (!disposed && ready && visible && !document.hidden) {
-        timer = setInterval(() => setFrame((current) => (current + 1) % 5), 4500);
+        timer = setInterval(() => setFrame((current) => (current + 1) % FRAME_COUNT), 4500);
       }
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -44,5 +46,5 @@ export function DeskPothos() {
   }, []);
 
   return <span ref={root} className={styles.plant} aria-hidden="true" data-pothos-frame={frame}
-    style={{ backgroundPosition: `${frame * 25}% 0` }} />;
+    style={{ backgroundPosition: `${frame * 100 / (FRAME_COUNT - 1)}% 0`, backgroundSize: `${FRAME_COUNT * 100}% 100%` }} />;
 }
