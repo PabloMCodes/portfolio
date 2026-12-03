@@ -81,7 +81,7 @@ export function PixelPablo() {
       <svg aria-hidden="true" viewBox="0 0 54 45" fill="none">
         <path d="M51 3C39 3 39 19 29 22c-7 2-12 0-23 17m0 0 3-12M6 39l13-3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span>Click here to see what I’ve worked on!</span>
+      <span>Explore<br />my work!</span>
     </a>
     <div ref={screenRef} className={styles.pixelScreenZoom} aria-hidden="true">
       <div className={styles.pixelScreenContent}>
