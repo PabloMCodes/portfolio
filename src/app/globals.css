@@ -2,13 +2,13 @@
 
 :root {
   color-scheme: light;
-  --background: #f5f0e7;
+  --background: #e9dfce;
   --foreground: #211f1b;
   --muted-foreground: #544d43;
   --rule: #d8cebd;
   --accent: #b86f2e;
-  --ambient-warm: rgb(231 158 79 / 18%);
-  --ambient-soft: rgb(255 224 170 / 22%);
+  --ambient-warm: rgb(231 158 79 / 12%);
+  --ambient-soft: rgb(220 203 176 / 14%);
   --project-background: #202833;
   --project-foreground: #f5eee2;
   --project-muted: #cfc4b4;
