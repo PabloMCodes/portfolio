@@ -16,7 +16,6 @@ export function PersonalStory() {
           <p className={styles.eyebrow}>01 / My roots</p>
           <h3 id="story-roots">Where it all started</h3>
           <p>I’m a first-generation college student and the son of Mexican immigrant parents. They came to the U.S. without knowing English to give my sisters and me better opportunities.</p>
-          <p>My dad has worked in construction for over 25 years. He always reminds me that each generation should go further than the last. He taught me perseverance and hard work; my mom taught me kindness and how to treat others.</p>
         </div>
       </StoryChapter>
       <StoryChapter id="story-work">
