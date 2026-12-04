@@ -1,5 +1,17 @@
 # User-supplied scene frames
 
+## Hello World coding
+
+`StoryCoding` plays the four frames from `Hello World Coding Celebration.png`
+to the right of “From curiosity to code,” stacking below the copy on mobile.
+Frames advance every 1,400ms while visible, pause offscreen and in hidden tabs,
+and display the first frame for reduced motion. The source sheet is unchanged.
+The lossless `supplied-pixel/hello-world.webp` atlas has four 250×340 cells.
+Each original 543×724 cell is cropped at (20, 24) to 500×680, then reduced with
+nearest-neighbor sampling. Alpha values ≤16 are cleared to remove faint background
+noise; all frames retain shared desk alignment and room for the celebration marks.
+`backup/before-hello-world-story-20261203` preserves the previous story layout.
+
 ## Story wave
 
 `StoryWave` displays the four outfits from `Retro Pixel Wave Sprite Sheet.png`

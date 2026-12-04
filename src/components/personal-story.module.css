@@ -65,6 +65,19 @@
   pointer-events: none;
 }
 
+.coding {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  place-self: center;
+  width: clamp(11rem, 20vw, 15.625rem);
+  max-width: 100%;
+  aspect-ratio: 25 / 34;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
 @media (max-width: 760px) {
   .track { left: 4px; }
   .marker { left: 0; }
@@ -72,6 +85,7 @@
   .copy, .chapter:nth-child(even) .copy { grid-column: 1; grid-row: auto; }
   .photo, .chapter:nth-child(even) .photo { grid-column: 1; grid-row: auto; }
   .wave { grid-row: auto; width: 7rem; }
+  .coding { grid-column: 1; grid-row: auto; width: 13rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

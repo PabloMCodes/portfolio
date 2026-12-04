@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { StoryChapter, StoryTimeline } from "./story-timeline";
 import { StoryWave } from "./story-wave";
+import { StoryCoding } from "./story-coding";
 import styles from "./personal-story.module.css";
 
 export function PersonalStory() {
@@ -34,6 +35,7 @@ export function PersonalStory() {
           <p>I always wanted to be an engineer. At first, I pictured mechanical engineering, but discovering computer science in high school changed that.</p>
           <p>I started programming outside class simply because I enjoyed it. I still remember the excitement of printing my first message to the console. That small moment made me want to keep going—and pursue software engineering.</p>
         </div>
+        <StoryCoding />
       </StoryChapter>
       <StoryChapter id="story-engineering">
         <div className={styles.copy}>
