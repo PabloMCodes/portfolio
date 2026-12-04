@@ -613,10 +613,38 @@
   margin: 0;
 }
 
-.nasaImageFrame {
+.nasaCollage {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(0.5rem, 1.2vw, 0.875rem);
+}
+
+.nasaCollage a {
   position: relative;
+  display: block;
+  min-width: 0;
   overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 0.65rem;
   background: var(--project-background);
+}
+
+.nasaCollage a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.nasaPortraitTile { grid-row: span 2; }
+.nasaCollage .nasaPortraitTile img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+}
+.nasaCollage .nasaGroupTile img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .creditImageFrame {
@@ -891,6 +919,10 @@
 }
 
 @media (max-width: 600px) {
+  .nasaCollage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nasaPortraitTile { grid-column: 1 / -1; grid-row: auto; }
+  .nasaCollage .nasaPortraitTile img { height: auto; aspect-ratio: 4 / 5; }
+
   .projectGallery,
   .fieldNote + .projectGrid {
     grid-template-columns: 1fr;

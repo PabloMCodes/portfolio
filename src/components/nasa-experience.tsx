@@ -71,17 +71,21 @@ export function NasaExperience() {
         </motion.span>
       </div>
       <figure className={styles.nasaPhoto}>
-        <div className={styles.nasaImageFrame}>
-          <Image
-            src="/images/nasa-group.png"
-            alt="Pablo posing with three people in blue flight suits in front of a NASA backdrop."
-            width={1936}
-            height={1458}
-            sizes="(max-width: 900px) 92vw, (max-width: 1440px) 46vw, 640px"
-          />
-          <span className={styles.scanStatus} aria-hidden="true">KSC / SUMMER 2026</span>
+        <div className={styles.nasaCollage}>
+          <a className={styles.nasaPortraitTile} href="/images/nasa-building-portrait.webp" target="_blank" rel="noreferrer" aria-label="View Pablo’s NASA building portrait at full size (opens in a new tab)">
+            <Image src="/images/nasa-building-portrait.webp" alt="Pablo standing outside a NASA building with American flag, NASA, and Artemis emblems." width={1200} height={1600} loading="eager"
+              sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, (max-width: 1440px) 24vw, 320px" />
+          </a>
+          <a className={styles.nasaGroupTile} href="/images/nasa-group.png" target="_blank" rel="noreferrer" aria-label="View the NASA flight-suit group photo at full size (opens in a new tab)">
+            <Image src="/images/nasa-group.png" alt="Pablo posing with three people in blue flight suits in front of a NASA backdrop." width={1936} height={1458} loading="eager"
+              sizes="(max-width: 900px) 44vw, (max-width: 1440px) 23vw, 310px" />
+          </a>
+          <a className={styles.nasaGroupTile} href="/images/nasa-artemis-group.webp" target="_blank" rel="noreferrer" aria-label="View the Artemis display group photo at full size (opens in a new tab)">
+            <Image src="/images/nasa-artemis-group.webp" alt="A group posing in front of a projected Artemis crew photo and mission emblem." width={1600} height={1200} loading="eager"
+              sizes="(max-width: 900px) 44vw, (max-width: 1440px) 23vw, 310px" />
+          </a>
         </div>
-        <figcaption>A moment beyond the code / NASA</figcaption>
+        <figcaption>Moments beyond the code / NASA · Summer 2026</figcaption>
       </figure>
       <div className={styles.projectCopy}>
         <p className={styles.label}>Summer 2026</p>
